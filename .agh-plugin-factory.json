@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "polaris-plugin-hello",
+  "version": "0.1.0",
+  "canonicalId": "npm:polaris-plugin-hello@0.1.0",
+  "originRepo": "ZJU-REAL/Polaris",
+  "sourceDigest": "sha256:9fea645707755d7a02db564e63330e9fdd52c3aea30018c6d1c3fb7895f7dbb1",
+  "candidateDigest": "sha256:d495a47af41fe23c5a12413c1418c49455c5203cda69032272e4cb931c56a765",
+  "updatedAt": "2026-12-21T22:52:24.932Z"
+}

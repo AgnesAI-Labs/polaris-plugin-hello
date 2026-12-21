@@ -1,0 +1,70 @@
+{
+  "name": "polaris-plugin-hello",
+  "version": "0.1.0",
+  "description": "Minimal hello panel plugin for AGH, ported from the Polaris seed template: one configurable greeting exposed as read-only tools, two query services and a short usage skill.",
+  "license": "MIT",
+  "homepage": "https://github.com/ZJU-REAL/Polaris",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "hello",
+    "panel",
+    "template",
+    "seed-plugin"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=24.10"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "services",
+          "skills"
+        ],
+        "config": {
+          "greeting": "Hello"
+        },
+        "metadata": {
+          "displayName": "Hello 面板",
+          "summary": "可配置问候语的 hello 面板：两个只读工具、两个只读查询服务和一个使用说明技能。",
+          "description": "把上游 Polaris 种子插件 polaris-plugin-hello 移植为 AGH 社区插件。上游只有一个 schemastery 配置项 greeting、一次生命周期 effect 和一个名为 hello-panel 的服务，本包保持同样的可观测面：配置项 greeting 由插件配置提供（默认 Hello），插件加载时建立可回收的生命周期绑定，问候语同时通过两个只读工具（hello_panel_message、hello_panel_status）、两个只读查询服务（hello.panel.message、hello.panel.status）和一个 hello-panel 技能暴露出来。没有网络访问，也没有文件系统访问：插件只读取自身包内的 SKILL.md，不调用外部服务、不写任何路径。问候语缺失、为空、超长或类型不对时退回默认值并在状态输出中说明原因，不会让插件加载失败。",
+          "locales": {
+            "en": {
+              "displayName": "Hello panel",
+              "summary": "A hello panel with a configurable greeting: two read-only tools, two read-only query services and a short usage skill.",
+              "description": "Ports the upstream Polaris seed plugin polaris-plugin-hello to an AGH community plugin. Upstream has one schemastery config field greeting, one lifecycle effect and one service named hello-panel; this package keeps the same observable surface: the greeting comes from plugin config (default Hello), plugin load establishes a disposable lifecycle binding, and the greeting is exposed through two read-only tools (hello_panel_message, hello_panel_status), two read-only query services (hello.panel.message, hello.panel.status) and a hello-panel skill. It performs no network access and no filesystem access beyond reading its own bundled SKILL.md. A missing, empty, over-long or wrongly typed greeting falls back to the default with the reason reported in the status output instead of failing plugin load."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "service",
+      "skills"
+    ],
+    "metadata": {
+      "displayName": "Hello 面板",
+      "summary": "可配置问候语的 hello 面板：两个只读工具、两个只读查询服务和一个使用说明技能。",
+      "description": "上游 Polaris 种子插件 polaris-plugin-hello 的 AGH 移植：greeting 配置项、可回收生命周期绑定、hello.panel.* 查询服务、hello_panel_* 只读工具与 hello-panel 技能。无网络与文件系统访问；问候语不可用时退回默认值并在状态中说明。",
+      "locales": {
+        "en": {
+          "displayName": "Hello panel",
+          "summary": "A hello panel with a configurable greeting: two read-only tools, two read-only query services and a short usage skill.",
+          "description": "AGH port of the Polaris seed plugin polaris-plugin-hello: greeting config, a disposable lifecycle binding, hello.panel.* query services, hello_panel_* read-only tools and a hello-panel skill. No network or filesystem access; an unusable greeting falls back to the default and the reason is reported by the status output."
+        }
+      }
+    }
+  }
+}
